@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Günaydın Kelebek</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7e9f3;
+            color: #4a235a;
+        }
+        .container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 1rem;
+        }
+        .content-box {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            max-width: 90%;
+            width: 500px;
+        }
+        .butterfly-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .butterfly-emoji {
+            font-size: 6rem;
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+            animation: pulse 2s infinite;
+        }
+        .butterfly-emoji:active {
+            transform: scale(1.1);
+        }
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        .extra-butterfly {
+            position: absolute;
+            font-size: 2rem;
+            animation: fly-in 2s forwards;
+            opacity: 0;
+        }
+        @keyframes fly-in {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 0;
+            }
+            100% {
+                transform: translate(var(--x), var(--y)) scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="bg-purple-50">
+    <div id="app-container" class="container">
+        <!-- İçerik buraya JavaScript ile eklenecek -->
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const appContainer = document.getElementById('app-container');
+
+            // Ekranları yöneten fonksiyonlar
+            const showScreen = (content) => {
+                appContainer.innerHTML = `
+                    <div class="content-box">
+                        ${content}
+                    </div>
+                `;
+            };
+
+            const screen1 = () => {
+                showScreen(`
+                    <h1 class="text-3xl font-bold mb-8">Günaydın kelebek</h1>
+                    <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button onclick="screen3()" class="px-6 py-3 bg-pink-500 hover:bg-pink-600 text-white font-semibold rounded-full shadow-lg transition-colors">Sanada Günaydın</button>
+                        <button onclick="screen1_alt()" class="px-6 py-3 bg-purple-500 hover:bg-purple-600 text-white font-semibold rounded-full shadow-lg transition-colors">Hâlâ uykumm varr</button>
+                    </div>
+                `);
+            };
+
+            const screen1_alt = () => {
+                showScreen(`
+                    <p class="text-2xl font-semibold mb-8">Uyandırdıysam özür dilerim 😞</p>
+                    <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button onclick="screen3()" class="px-6 py-3 bg-pink-500 hover:bg-pink-600 text-white font-semibold rounded-full shadow-lg transition-colors">Sorunnn yokk</button>
+                        <button onclick="screen3()" class="px-6 py-3 bg-purple-500 hover:bg-purple-600 text-white font-semibold rounded-full shadow-lg transition-colors">Sanada Günaydın</button>
+                    </div>
+                `);
+            };
+
+            const screen2 = () => {
+                showScreen(`
+                    <p class="text-3xl font-bold mb-8">Teşekkürler kelebek</p>
+                    <button onclick="screen3()" class="px-6 py-3 bg-pink-500 hover:bg-pink-600 text-white font-semibold rounded-full shadow-lg transition-colors">Rica Ederim</button>
+                `);
+            };
+
+            const screen3 = () => {
+                showScreen(`
+                    <p class="text-3xl font-bold mb-8">Ben niye böyle bir şey yaptım aw</p>
+                    <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button onclick="screen4()" class="px-6 py-3 bg-purple-500 hover:bg-purple-600 text-white font-semibold rounded-full shadow-lg transition-colors">Salaksın</button>
+                        <button onclick="screen4_alt()" class="px-6 py-3 bg-purple-500 hover:bg-purple-600 text-white font-semibold rounded-full shadow-lg transition-colors">Bende bilmiyorum</button>
+                    </div>
+                `);
+            };
+
+            const screen4 = () => {
+                showScreen(`
+                    <p class="text-3xl font-bold mb-8">Bunu iltifat olarak sayıyorum, neyse bende daha fazla uzatmayayım tekrar günaydın kelebek</p>
+                    <button onclick="screen5()" class="px-6 py-3 bg-pink-500 hover:bg-pink-600 text-white font-semibold rounded-full shadow-lg transition-colors">Teşekkür Ederim</button>
+                `);
+            };
+
+            const screen4_alt = () => {
+                showScreen(`
+                    <p class="text-xl font-bold mb-8">Neyse daha fazla uzatmayayım ben</p>
+                    <button onclick="screen5()" class="px-6 py-3 bg-pink-500 hover:bg-pink-600 text-white font-semibold rounded-full shadow-lg transition-colors">Tamam</button>
+                `);
+            };
+
+            const screen5 = () => {
+                appContainer.innerHTML = `
+                    <div class="butterfly-container flex flex-col justify-center items-center">
+                        <span class="text-xl font-bold mb-4">Emojiye bas</span>
+                        <span id="main-butterfly" class="butterfly-emoji">🦋</span>
+                    </div>
+                `;
+
+                const mainButterfly = document.getElementById('main-butterfly');
+                mainButterfly.addEventListener('click', () => {
+                    createButterfly();
+                });
+            };
+
+            const createButterfly = () => {
+                const butterflyContainer = document.querySelector('.butterfly-container');
+                const newButterfly = document.createElement('div');
+                newButterfly.classList.add('extra-butterfly');
+                newButterfly.textContent = '🦋';
+
+                // Rastgele pozisyon ve animasyon için değişkenler
+                const xPos = Math.random() * (window.innerWidth - 100) - (window.innerWidth / 2 - 50);
+                const yPos = Math.random() * (window.innerHeight - 100) - (window.innerHeight / 2 - 50);
+
+                newButterfly.style.setProperty('--x', `${xPos}px`);
+                newButterfly.style.setProperty('--y', `${yPos}px`);
+
+                butterflyContainer.appendChild(newButterfly);
+            };
+
+            // Sayfa yüklendiğinde ilk ekranı göster
+            screen1();
+
+            // Fonksiyonları global kapsamda kullanılabilir hale getirme
+            window.screen1 = screen1;
+            window.screen1_alt = screen1_alt;
+            window.screen2 = screen2;
+            window.screen3 = screen3;
+            window.screen4 = screen4;
+            window.screen4_alt = screen4_alt;
+            window.screen5 = screen5;
+        });
+    </script>
+</body>
+</html>
